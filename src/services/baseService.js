@@ -1,43 +1,77 @@
 import apiClient from "./apiClient";
 
 class BaseService {
+
   constructor(endpoint) {
+
     this.endpoint = endpoint;
   }
 
   // GET ALL
-  getAll(params) {
-    return apiClient.get(this.endpoint, { params });
+
+  async getAll(params = {}) {
+
+    return await apiClient.get(
+      this.endpoint,
+      { params }
+    );
   }
 
   // GET BY ID
-  getById(id) {
-    return apiClient.get(`${this.endpoint}/${id}`);
+
+  async getById(id) {
+
+    return await apiClient.get(
+      `${this.endpoint}/${id}`
+    );
   }
 
   // CREATE
-  create(data) {
-    return apiClient.post(this.endpoint, data);
+
+  async create(data) {
+
+    return await apiClient.post(
+      this.endpoint,
+      data
+    );
   }
 
   // UPDATE
-  update(id, data) {
-    return apiClient.put(`${this.endpoint}/${id}`, data);
+
+  async update(id, data) {
+
+    return await apiClient.put(
+      `${this.endpoint}/${id}`,
+      data
+    );
   }
 
   // DELETE
-  delete(id) {
-    return apiClient.delete(`${this.endpoint}/${id}`);
+
+  async delete(id) {
+
+    return await apiClient.delete(
+      `${this.endpoint}/${id}`
+    );
   }
 
-  // BULK CREATE
-  bulkCreate(data) {
-    return apiClient.post(`${this.endpoint}/bulk`, data);
+  // CUSTOM POST
+
+  async post(url, data) {
+
+    return await apiClient.post(
+      `${this.endpoint}/${url}`,
+      data
+    );
   }
 
-  // CUSTOM PARAM CALL
-  getWithParams(params) {
-    return apiClient.get(this.endpoint, { params });
+  // CUSTOM GET
+
+  async customGet(url) {
+
+    return await apiClient.get(
+      `${this.endpoint}/${url}`
+    );
   }
 }
 
